@@ -51,22 +51,22 @@
                 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     @foreach ($books as $book)
                         <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
-                            <a href="{{ route('catalog.show', $book['slug']) }}" class="block bg-surface-low p-4">
-                                <img src="{{ $book['cover'] }}" alt="Sampul {{ $book['title'] }}" class="mx-auto h-56 w-full rounded-md object-cover" loading="lazy">
+                            <a href="{{ route('catalog.show', $book->slug) }}" class="block bg-surface-low p-4">
+                                <img src="{{ $book->cover }}" alt="Sampul {{ $book->title }}" class="mx-auto h-56 w-full rounded-md object-cover" loading="lazy">
                             </a>
                             <div class="flex flex-1 flex-col gap-2 p-4">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-[12px] font-semibold text-on-secondary-container">{{ $book['category'] }}</span>
-                                    <span @class(['rounded-full px-2.5 py-0.5 font-label text-[12px] font-semibold', 'bg-success-container text-on-success-container' => $book['stock'] > 0, 'bg-warning-container text-on-warning-container' => $book['stock'] === 0])>{{ $book['status'] }}</span>
+                                    <span class="rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-[12px] font-semibold text-on-secondary-container">{{ $book->category }}</span>
+                                    <span @class(['rounded-full px-2.5 py-0.5 font-label text-[12px] font-semibold', 'bg-success-container text-on-success-container' => $book->stock > 0, 'bg-warning-container text-on-warning-container' => $book->stock <= 0])>{{ $book->status_label }}</span>
                                 </div>
                                 <h2 class="font-headline text-[16px] font-bold leading-[24px]">
-                                    <a href="{{ route('catalog.show', $book['slug']) }}" class="text-on-surface hover:text-primary">{{ $book['title'] }}</a>
+                                    <a href="{{ route('catalog.show', $book->slug) }}" class="text-on-surface hover:text-primary">{{ $book->title }}</a>
                                 </h2>
-                                <p class="font-body text-[14px] text-on-surface-variant">{{ $book['author'] }}</p>
-                                <p class="font-mono text-[12px] text-on-surface-variant">{{ $book['year'] }} &bull; {{ $book['call_number'] }}</p>
+                                <p class="font-body text-[14px] text-on-surface-variant">{{ $book->author }}</p>
+                                <p class="font-mono text-[12px] text-on-surface-variant">{{ $book->year }} &bull; {{ $book->call_number }}</p>
                                 <div class="mt-auto flex items-center justify-between border-t border-outline-variant pt-3">
-                                    <span class="font-label text-[12px] text-on-surface-variant">{{ $book['stock'] }}/{{ $book['total'] }} tersedia</span>
-                                    <a href="{{ route('catalog.show', $book['slug']) }}" class="inline-flex min-h-[36px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline">Lihat Detail <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a>
+                                    <span class="font-label text-[12px] text-on-surface-variant">{{ $book->stock }}/{{ $book->total }} tersedia</span>
+                                    <a href="{{ route('catalog.show', $book->slug) }}" class="inline-flex min-h-[36px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline">Lihat Detail <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span></a>
                                 </div>
                             </div>
                         </article>

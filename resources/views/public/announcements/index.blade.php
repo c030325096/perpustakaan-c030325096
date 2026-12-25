@@ -17,18 +17,18 @@
                         <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                             <div class="flex min-w-0 flex-col gap-3">
                                 <div class="flex flex-wrap items-center gap-2 font-label text-[12px] font-semibold">
-                                    <span class="rounded-full bg-secondary-container px-2.5 py-0.5 text-on-secondary-container">{{ $item['category'] }}</span>
-                                    @if($item['important'])
+                                    <span class="rounded-full bg-secondary-container px-2.5 py-0.5 text-on-secondary-container">{{ $item->category ?? 'Pengumuman' }}</span>
+                                    @if($item->is_important)
                                         <span class="rounded-full bg-warning-container px-2.5 py-0.5 text-on-warning-container">Penting</span>
                                     @endif
-                                    <span class="text-on-surface-variant">{{ $item['published_at'] }}</span>
+                                    <span class="text-on-surface-variant">{{ $item->published_at?->locale('id')->translatedFormat('d M Y') }}</span>
                                 </div>
                                 <h2 class="font-headline text-[20px] font-bold leading-[28px]">
-                                    <a href="{{ route('announcements.show', $item['slug']) }}" class="text-on-surface hover:text-primary">{{ $item['title'] }}</a>
+                                    <a href="{{ route('announcements.show', $item->slug) }}" class="text-on-surface hover:text-primary">{{ $item->title }}</a>
                                 </h2>
-                                <p class="font-body text-[14px] leading-[22px] text-on-surface-variant">{{ $item['excerpt'] }}</p>
+                                <p class="font-body text-[14px] leading-[22px] text-on-surface-variant">{{ $item->excerpt }}</p>
                             </div>
-                            <a href="{{ route('announcements.show', $item['slug']) }}" class="inline-flex min-h-[44px] shrink-0 items-center gap-1 font-label text-[14px] font-semibold text-secondary hover:underline">
+                            <a href="{{ route('announcements.show', $item->slug) }}" class="inline-flex min-h-[44px] shrink-0 items-center gap-1 font-label text-[14px] font-semibold text-secondary hover:underline">
                                 Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
                             </a>
                         </div>

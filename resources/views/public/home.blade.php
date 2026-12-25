@@ -75,20 +75,20 @@
             <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
                 @foreach ($latestNews as $item)
                     <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
-                        <a href="{{ route('news.show', $item['slug']) }}" class="block overflow-hidden">
-                            <img src="{{ $item['image'] }}" alt="{{ $item['title'] }}" class="h-44 w-full object-cover" loading="lazy">
+                        <a href="{{ route('news.show', $item->slug) }}" class="block overflow-hidden">
+                            <img src="{{ $item->image }}" alt="{{ $item->title }}" class="h-44 w-full object-cover" loading="lazy">
                         </a>
                         <div class="flex flex-1 flex-col gap-3 p-5">
                             <div class="flex items-center gap-2 font-label text-[12px] font-semibold text-on-surface-variant">
-                                <span class="rounded-full bg-primary-container px-2.5 py-0.5 text-on-primary-container">{{ $item['category'] }}</span>
+                                <span class="rounded-full bg-primary-container px-2.5 py-0.5 text-on-primary-container">{{ $item->category }}</span>
                                 <span aria-hidden="true">&bull;</span>
-                                <span>{{ $item['published_at'] }}</span>
+                                <span>{{ $item->published_at?->translatedFormat('d M Y') }}</span>
                             </div>
                             <h3 class="font-headline text-[18px] font-bold leading-[26px]">
-                                <a href="{{ route('news.show', $item['slug']) }}" class="text-on-surface hover:text-primary">{{ $item['title'] }}</a>
+                                <a href="{{ route('news.show', $item->slug) }}" class="text-on-surface hover:text-primary">{{ $item->title }}</a>
                             </h3>
-                            <p class="flex-1 font-body text-[14px] leading-[22px] text-on-surface-variant">{{ $item['excerpt'] }}</p>
-                            <a href="{{ route('news.show', $item['slug']) }}" class="inline-flex min-h-[44px] items-center gap-1 font-label text-[14px] font-semibold text-secondary hover:underline">Baca Selengkapnya <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+                            <p class="flex-1 font-body text-[14px] leading-[22px] text-on-surface-variant">{{ $item->excerpt }}</p>
+                            <a href="{{ route('news.show', $item->slug) }}" class="inline-flex min-h-[44px] items-center gap-1 font-label text-[14px] font-semibold text-secondary hover:underline">Baca Selengkapnya <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
                         </div>
                     </article>
                 @endforeach
@@ -152,18 +152,18 @@
             <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($featuredBooks as $book)
                     <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
-                        <a href="{{ route('catalog.show', $book['slug']) }}" class="block bg-surface-low p-4">
-                            <img src="{{ $book['cover'] }}" alt="Sampul {{ $book['title'] }}" class="mx-auto h-52 w-full rounded-md object-cover" loading="lazy">
+                        <a href="{{ route('catalog.show', $book->slug) }}" class="block bg-surface-low p-4">
+                            <img src="{{ $book->cover }}" alt="Sampul {{ $book->title }}" class="mx-auto h-52 w-full rounded-md object-cover" loading="lazy">
                         </a>
                         <div class="flex flex-1 flex-col gap-2 p-4">
-                            <span class="w-fit rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-[12px] font-semibold text-on-secondary-container">{{ $book['category'] }}</span>
+                            <span class="w-fit rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-[12px] font-semibold text-on-secondary-container">{{ $book->category }}</span>
                             <h3 class="font-headline text-[16px] font-bold leading-[24px]">
-                                <a href="{{ route('catalog.show', $book['slug']) }}" class="text-on-surface hover:text-primary">{{ $book['title'] }}</a>
+                                <a href="{{ route('catalog.show', $book->slug) }}" class="text-on-surface hover:text-primary">{{ $book->title }}</a>
                             </h3>
-                            <p class="font-body text-[14px] text-on-surface-variant">{{ $book['author'] }}</p>
+                            <p class="font-body text-[14px] text-on-surface-variant">{{ $book->author }}</p>
                             <div class="mt-auto flex items-center justify-between pt-2">
-                                <span class="font-label text-[12px] font-semibold {{ $book['stock'] > 0 ? 'text-secondary' : 'text-warning' }}">{{ $book['status'] }}</span>
-                                <a href="{{ route('catalog.show', $book['slug']) }}" class="font-label text-[14px] font-semibold text-primary hover:underline">Detail</a>
+                                <span class="font-label text-[12px] font-semibold {{ $book->stock > 0 ? 'text-secondary' : 'text-warning' }}">{{ $book->status_label }}</span>
+                                <a href="{{ route('catalog.show', $book->slug) }}" class="font-label text-[14px] font-semibold text-primary hover:underline">Detail</a>
                             </div>
                         </div>
                     </article>
