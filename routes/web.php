@@ -1,5 +1,15 @@
 ﻿<?php
 
+use App\Http\Controllers\Admin\AnnouncementController;
+use App\Http\Controllers\Admin\BookController;
+use App\Http\Controllers\Admin\BookSuggestionController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FacilityController;
+use App\Http\Controllers\Admin\LibraryProfileController;
+use App\Http\Controllers\Admin\NewsController;
+use App\Http\Controllers\Admin\StudyProgramController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Models\Announcement;
 use App\Models\Book;
 use App\Models\BookSuggestion;
@@ -141,3 +151,27 @@ Route::post('/usulan-buku', function (Request $request) {
 
     return back()->with('success', 'Usulan buku berhasil dikirim. Terima kasih, tim perpustakaan akan meninjau usulan Anda.');
 })->name('suggestions.store');
+
+Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::middleware('role:admin,editor')->group(function () {
+        Route::resource('news', NewsController::class)->except('show');
+        Route::resource('announcements', AnnouncementController::class)->except('show');
+        Route::resource('books', BookController::class)->except('show');
+    });
+
+    Route::middleware('role:admin')->group(function () {
+        Route::resource('users', UserController::class)->except('show');
+        Route::resource('study-programs', StudyProgramController::class)->except('show');
+        Route::resource('facilities', FacilityController::class)->except('show');
+        Route::get('profile', [LibraryProfileController::class, 'edit'])->name('profile.edit');
+        Route::put('profile', [LibraryProfileController::class, 'update'])->name('profile.update');
+        Route::get('book-suggestions', [BookSuggestionController::class, 'index'])->name('book-suggestions.index');
+        Route::get('book-suggestions/{bookSuggestion}', [BookSuggestionController::class, 'show'])->name('book-suggestions.show');
+        Route::patch('book-suggestions/{bookSuggestion}', [BookSuggestionController::class, 'update'])->name('book-suggestions.update');
+        Route::delete('book-suggestions/{bookSuggestion}', [BookSuggestionController::class, 'destroy'])->name('book-suggestions.destroy');
+    });
+});
+
+require __DIR__.'/auth.php';
