@@ -1,4 +1,4 @@
-﻿<x-admin-layout title="Manajemen Pengguna">
+<x-admin-layout title="Manajemen Pengguna">
     <div class="flex flex-col gap-5">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -40,11 +40,7 @@
                                     <div class="flex flex-wrap items-center gap-2">
                                         <a href="{{ route('admin.users.edit', $user) }}" class="inline-flex min-h-[36px] items-center rounded-lg border border-outline-variant px-3 font-label text-[12px] font-semibold text-primary hover:bg-surface-low">Ubah</a>
                                         @if (! $user->is(auth()->user()))
-                                            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Hapus pengguna ini?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="inline-flex min-h-[36px] items-center rounded-lg border border-error/30 px-3 font-label text-[12px] font-semibold text-error hover:bg-error-container/40">Hapus</button>
-                                            </form>
+                                            <button type="button" @click="$dispatch('confirm-delete', { action: '{{ route('admin.users.destroy', $user) }}', message: 'Hapus pengguna ini? Tindakan ini tidak dapat dibatalkan.' })" class="inline-flex min-h-[36px] items-center rounded-lg border border-error/30 px-3 font-label text-[12px] font-semibold text-error hover:bg-error-container/40">Hapus</button>
                                         @endif
                                     </div>
                                 </td>

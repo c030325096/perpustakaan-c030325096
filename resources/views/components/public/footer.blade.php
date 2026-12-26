@@ -1,4 +1,4 @@
-﻿<footer class="bg-primary text-on-primary">
+<footer class="bg-primary text-on-primary">
     <div class="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 xl:grid-cols-12 xl:gap-10">
         <div class="xl:col-span-4">
             <div class="flex items-center gap-3">
@@ -47,7 +47,7 @@
     </div>
     <div class="border-t border-primary-container/20">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-5 font-body text-[12px] leading-[18px] text-primary-container sm:px-6 md:flex-row md:items-center md:justify-between">
-            <p>&copy; {{ date('Y') }} Pustaka Kampus Universitas Nusantara. Seluruh hak cipta dilindungi.</p>
+            <p>&copy; {{ date('Y') }} Pustaka Kampus Politeknik Negeri Banjarmasin. Seluruh hak cipta dilindungi.</p>
             <p>Portal informasi &amp; katalog perpustakaan kampus.</p>
         </div>
     </div>

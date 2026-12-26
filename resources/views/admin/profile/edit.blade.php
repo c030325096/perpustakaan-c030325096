@@ -1,9 +1,8 @@
-﻿<x-admin-layout title="Sambutan & Visi-Misi">
+<x-admin-layout title="Sambutan & Visi-Misi">
   <div class="mx-auto max-w-4xl">
     <section class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8">
       <h2 class="font-headline text-[20px] font-bold text-on-surface">Profil, Sambutan, dan Visi-Misi</h2>
       <p class="mt-1 font-body text-[14px] text-on-surface-variant">Konten ini ditampilkan pada halaman publik.</p>
-      @if ($errors->any())<div class="mt-5 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert"><ul class="list-disc pl-5 font-body text-[14px]">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
       <form method="POST" action="{{ route('admin.profile.update') }}" enctype="multipart/form-data" class="mt-6 flex flex-col gap-6">
         @csrf @method('PUT')
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">

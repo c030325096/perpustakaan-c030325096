@@ -1,8 +1,8 @@
-﻿<x-admin-layout title="Detail Usulan Buku">
+<x-admin-layout title="Detail Usulan Buku">
   <div class="mx-auto max-w-3xl">
     <div class="mb-5 flex items-center justify-between gap-3">
       <a href="{{ route('admin.book-suggestions.index') }}" class="inline-flex min-h-[40px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span><span>Kembali</span></a>
-      <form method="POST" action="{{ route('admin.book-suggestions.destroy', $item) }}" onsubmit="return confirm('Hapus usulan ini?');">@csrf @method('DELETE')<button type="submit" class="inline-flex min-h-[40px] items-center rounded-lg border border-error/30 px-4 font-label text-[13px] font-semibold text-error hover:bg-error-container/40">Hapus Usulan</button></form>
+      <button type="button" @click="$dispatch('confirm-delete', { action: '{{ route('admin.book-suggestions.destroy', $item) }}', message: 'Hapus usulan ini? Tindakan ini tidak dapat dibatalkan.' })" class="inline-flex min-h-[40px] items-center rounded-lg border border-error/30 px-4 font-label text-[13px] font-semibold text-error hover:bg-error-container/40">Hapus Usulan</button>
     </div>
     <section class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8">
       <h2 class="font-headline text-[20px] font-bold text-on-surface">{{ $item->book_title }}</h2>

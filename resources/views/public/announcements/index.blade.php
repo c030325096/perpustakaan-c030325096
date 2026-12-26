@@ -1,4 +1,4 @@
-﻿<x-public-layout title="Pengumuman">
+<x-public-layout title="Pengumuman">
     <section class="bg-primary text-on-primary">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-1 px-4 py-8 sm:px-6">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-label text-[12px] font-semibold text-primary-container">

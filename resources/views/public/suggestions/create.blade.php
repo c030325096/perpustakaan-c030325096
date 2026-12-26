@@ -1,4 +1,4 @@
-﻿<x-public-layout title="Usulan Buku">
+<x-public-layout title="Usulan Buku">
     <section class="bg-primary text-on-primary">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-1 px-4 py-8 sm:px-6">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-label text-[12px] font-semibold text-primary-container">
@@ -15,7 +15,7 @@
                 <div class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm">
                     <h2 class="font-headline text-[20px] font-bold text-on-surface">Panduan Pengusulan</h2>
                     <ul class="mt-4 flex flex-col gap-3 font-body text-[14px] leading-[22px] text-on-surface-variant">
-                        <li class="flex gap-3"><span class="material-symbols-outlined mt-0.5 shrink-0 text-secondary" aria-hidden="true">check_circle</span><span>Terbuka untuk seluruh dosen, mahasiswa aktif, dan tenaga kependidikan Universitas Nusantara.</span></li>
+                        <li class="flex gap-3"><span class="material-symbols-outlined mt-0.5 shrink-0 text-secondary" aria-hidden="true">check_circle</span><span>Terbuka untuk seluruh dosen, mahasiswa aktif, dan tenaga kependidikan Politeknik Negeri Banjarmasin.</span></li>
                         <li class="flex gap-3"><span class="material-symbols-outlined mt-0.5 shrink-0 text-secondary" aria-hidden="true">check_circle</span><span>Pastikan buku relevan dengan kurikulum, riset, atau kebutuhan pembelajaran.</span></li>
                         <li class="flex gap-3"><span class="material-symbols-outlined mt-0.5 shrink-0 text-secondary" aria-hidden="true">check_circle</span><span>Isi data buku selengkap mungkin agar proses verifikasi lebih cepat.</span></li>
                         <li class="flex gap-3"><span class="material-symbols-outlined mt-0.5 shrink-0 text-secondary" aria-hidden="true">check_circle</span><span>Usulan akan ditinjau oleh tim perpustakaan dalam 3-5 hari kerja.</span></li>
@@ -34,29 +34,6 @@
 
             <div class="lg:col-span-8">
                 <div class="rounded-xl border border-outline-variant bg-surface-lowest p-5 shadow-sm sm:p-8">
-                    @if (session('success'))
-                        <div class="mb-6 flex gap-3 rounded-xl border border-secondary/20 bg-success-container px-4 py-3 text-on-success-container" role="status">
-                            <span class="material-symbols-outlined mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                            <p class="font-body text-[14px] leading-[22px]">{{ session('success') }}</p>
-                        </div>
-                    @endif
-
-                    @if ($errors->any())
-                        <div class="mb-6 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert">
-                            <div class="flex gap-3">
-                                <span class="material-symbols-outlined mt-0.5 shrink-0" aria-hidden="true">error</span>
-                                <div>
-                                    <p class="font-label text-[14px] font-semibold">Periksa kembali data Anda.</p>
-                                    <ul class="mt-1 list-disc pl-5 font-body text-[14px]">
-                                        @foreach ($errors->all() as $error)
-                                            <li>{{ $error }}</li>
-                                        @endforeach
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    @endif
-
                     <form action="{{ route('suggestions.store') }}" method="POST" class="flex flex-col gap-5" x-data="{ submitting: false }" @submit="submitting = true">
                         @csrf
                         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">

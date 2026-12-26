@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Usulan Buku — Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2E1C0B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E1C0A6',
+        'on-primary-container': '#2E1C0B',
+        'secondary': '#835E41',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFE0D6',
+        'on-secondary-container': '#2E1C0B',
+        'tertiary': '#4F2E1B',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#F7F1EA',
+        'surface-dim': '#E5DBD0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EBE2',
+        'surface-container': '#EDE3D8',
+        'surface-container-high': '#E6DACE',
+        'on-surface': '#2E1C0B',
+        'on-surface-variant': '#59422E',
+        'outline': '#835E41',
+        'outline-variant': '#B49679',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DFF3E8',
+        'on-success-container': '#0E3B26',
+        'warning': '#835E41',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4F2E1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Mobile Header with Hamburger -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+      <a href="#beranda" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary leading-tight" data-design-text-token="title-md">Pustaka Kampus</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Politeknik Negeri Banjarmasin</span>
+        </div>
+      </a>
+      <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="w-11 h-11 rounded border border-outline-variant bg-surface-container-lowest text-on-surface flex items-center justify-center">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <nav id="mobile-nav-drawer" hidden aria-label="Menu navigasi mobile" class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant bg-surface-container-lowest flex flex-col gap-gutter-xs">
+      <a href="#beranda" class="min-h-[44px] flex items-center px-3 rounded text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Beranda</a>
+      <a href="#katalog" class="min-h-[44px] flex items-center px-3 rounded text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Katalog Buku</a>
+      <a href="#usulan" class="min-h-[44px] flex items-center px-3 rounded bg-primary-container text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">Usulan Buku</a>
+      <a href="#login" class="min-h-[44px] mt-gutter-xs flex items-center justify-center gap-gutter-sm rounded border border-outline-variant text-primary font-label text-label-lg" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined" aria-hidden="true">login</span>
+        <span>Login Admin</span>
+      </a>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex flex-col">
+    <!-- Banner Judul -->
+    <section class="bg-primary text-on-primary px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-md text-on-primary" data-design-text-token="headline-md">Form Usulan Buku</h1>
+      <p class="text-body-md text-primary-container" data-design-text-token="body-md">Ajukan buku referensi atau literatur riset yang belum tersedia di katalog.</p>
+    </section>
+
+    <!-- Form Usulan -->
+    <section class="px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <div id="usulan-success" hidden role="status" class="p-gutter-md rounded bg-success-container text-on-success-container border border-secondary/30 flex items-start gap-gutter-sm">
+        <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">task_alt</span>
+        <div class="flex flex-col gap-0.5">
+          <span class="font-headline text-title-md" data-design-text-token="title-md">Usulan Terkirim</span>
+          <span class="text-body-md" data-design-text-token="body-md">Terima kasih, tim pengadaan akan meninjau usulan Anda.</span>
+        </div>
+      </div>
+
+      <form id="usulan-form" class="p-gutter-md rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-nama" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nama Lengkap *</label>
+          <input id="m-nama" type="text" required placeholder="Contoh: Rina Kartika" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Kampus *</label>
+          <input id="m-email" type="email" required placeholder="nama@kampus.ac.id" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-prodi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Program Studi *</label>
+          <select id="m-prodi" required class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md">
+            <option value>Pilih program studi</option>
+            <option>Teknik Informatika</option>
+            <option>Manajemen</option>
+            <option>Ilmu Kesehatan</option>
+            <option>Ilmu Hukum</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-judul" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Judul Buku *</label>
+          <input id="m-judul" type="text" required placeholder="Judul lengkap buku" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-penulis" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Penulis *</label>
+          <input id="m-penulis" type="text" required placeholder="Nama penulis buku" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="m-alasan" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Alasan Pengusulan *</label>
+          <textarea id="m-alasan" rows="3" required placeholder="Kebutuhan mata kuliah atau penelitian..." class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md"></textarea>
+        </div>
+
+        <button type="submit" class="w-full min-h-[44px] mt-gutter-xs rounded bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm shadow-sm" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined" aria-hidden="true">send</span>
+          <span>Kirim Usulan Buku</span>
+        </button>
+      </form>
+
+      <!-- Panduan Ringkas -->
+      <div class="p-gutter-md rounded-md bg-primary-container text-on-primary-container flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md" data-design-text-token="title-md">Info Pengadaan</span>
+        <p class="text-body-md" data-design-text-token="body-md">Usulan dievaluasi setiap 2 minggu. Pastikan buku belum tersedia di Katalog Buku.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Mobile -->
+  <footer class="bg-primary text-on-primary px-gutter-md py-gutter-xl flex flex-col gap-gutter-md">
+    <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">UPT Perpustakaan Politeknik Negeri Banjarmasin</span>
+    <p class="text-body-md text-primary-container" data-design-text-token="body-md">Jl. Pendidikan Raya No. 45, Yogyakarta • (0274) 551-209</p>
+    <span class="text-label-sm text-primary-container pt-gutter-sm border-t border-primary-container/20" data-design-text-token="label-sm">© 2026 Perpustakaan Politeknik Negeri Banjarmasin</span>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          drawer.hidden = !drawer.hidden;
+        });
+      }
+
+      const form = document.getElementById('usulan-form');
+      const success = document.getElementById('usulan-success');
+      if (form && success) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          success.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

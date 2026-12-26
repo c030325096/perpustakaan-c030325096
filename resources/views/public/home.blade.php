@@ -4,7 +4,7 @@
             <div class="flex flex-col gap-6 lg:col-span-6">
                 <span class="inline-flex w-fit items-center gap-2 rounded-full border border-primary-container/30 bg-surface-lowest/10 px-3 py-1 font-label text-[12px] font-semibold text-primary-container">
                     <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
-                    Universitas Nusantara
+                    Politeknik Negeri Banjarmasin
                 </span>
                 <h1 class="font-display text-[30px] font-extrabold leading-[38px] tracking-[-0.25px] text-balance lg:text-[44px] lg:leading-[52px] lg:tracking-[-0.5px]">
                     Pusat Pengetahuan &amp; Riset Akademik Kampus
@@ -52,7 +52,7 @@
                 <div class="flex flex-col gap-3">
                     <span class="font-label text-[12px] font-semibold uppercase tracking-[0.08em] text-secondary">Sambutan</span>
                     <h2 class="font-headline text-[24px] font-bold leading-[32px] text-on-surface">Dr. Ratna Sari, M.Lib.</h2>
-                    <p class="font-label text-[14px] font-semibold text-on-surface-variant">Kepala Perpustakaan Universitas Nusantara</p>
+                    <p class="font-label text-[14px] font-semibold text-on-surface-variant">Kepala Perpustakaan Politeknik Negeri Banjarmasin</p>
                     <p class="max-w-prose font-body text-[14px] leading-[22px] text-on-surface-variant">
                         Selamat datang di Pustaka Kampus. Perpustakaan kami berkomitmen menjadi mitra strategis dalam perjalanan belajar dan riset sivitas akademika. Melalui katalog daring ini, kami menghadirkan akses yang cepat dan mudah terhadap koleksi cetak maupun digital. Jangan ragu untuk menyampaikan usulan pengadaan buku agar koleksi kami terus tumbuh sesuai kebutuhan akademik Anda.
                     </p>

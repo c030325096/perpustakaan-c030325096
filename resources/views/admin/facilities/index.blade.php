@@ -1,4 +1,4 @@
-﻿<x-admin-layout title="Fasilitas">
+<x-admin-layout title="Fasilitas">
   <div class="flex flex-col gap-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="font-body text-[14px] text-on-surface-variant">Kelola fasilitas perpustakaan.</p>
@@ -18,7 +18,7 @@
               <td class="px-5 py-3 font-body text-[14px] text-on-surface-variant">{{ \Illuminate\Support\Str::limit($item->description, 80) ?: '-' }}</td>
               <td class="px-5 py-3"><div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('admin.facilities.edit', $item) }}" class="inline-flex min-h-[36px] items-center rounded-lg border border-outline-variant px-3 font-label text-[12px] font-semibold text-primary hover:bg-surface-low">Ubah</a>
-                <form method="POST" action="{{ route('admin.facilities.destroy', $item) }}" onsubmit="return confirm('Hapus fasilitas ini?');">@csrf @method('DELETE')<button type="submit" class="inline-flex min-h-[36px] items-center rounded-lg border border-error/30 px-3 font-label text-[12px] font-semibold text-error hover:bg-error-container/40">Hapus</button></form>
+                <button type="button" @click="$dispatch('confirm-delete', { action: '{{ route('admin.facilities.destroy', $item) }}', message: 'Hapus fasilitas ini? Tindakan ini tidak dapat dibatalkan.' })" class="inline-flex min-h-[36px] items-center rounded-lg border border-error/30 px-3 font-label text-[12px] font-semibold text-error hover:bg-error-container/40">Hapus</button>
               </div></td>
             </tr>
           @empty

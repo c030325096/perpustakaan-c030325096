@@ -1,9 +1,8 @@
-﻿<x-admin-layout title="Ubah Pengumuman">
+<x-admin-layout title="Ubah Pengumuman">
   <div class="mx-auto max-w-3xl">
     <div class="mb-5"><a href="{{ route('admin.announcements.index') }}" class="inline-flex min-h-[40px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span><span>Kembali</span></a></div>
     <section class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8">
       <h2 class="font-headline text-[20px] font-bold text-on-surface">Ubah Pengumuman</h2>
-      @if ($errors->any())<div class="mt-5 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert"><ul class="list-disc pl-5 font-body text-[14px]">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
       <form method="POST" action="{{ route('admin.announcements.update', $item) }}" class="mt-6 flex flex-col gap-5">
         @csrf @method('PUT')
         <div class="flex flex-col gap-1.5"><label for="title" class="font-label text-[14px] font-semibold text-on-surface">Judul</label><input id="title" name="title" required value="{{ old('title', $item->title) }}" class="min-h-[44px] rounded-lg border border-outline-variant px-3 font-body text-[14px] focus:border-secondary focus:outline-none focus:ring-2 focus:ring-secondary/20"></div>

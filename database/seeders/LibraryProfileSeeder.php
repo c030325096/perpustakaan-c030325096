@@ -15,7 +15,7 @@ class LibraryProfileSeeder extends Seeder
                 'hero_title' => 'Pusat Pengetahuan & Riset Akademik Kampus',
                 'hero_description' => 'Jelajahi ribuan koleksi buku cetak, jurnal ilmiah, repositori tugas akhir, dan layanan ruang baca modern untuk mendukung studi dan penelitian Anda.',
                 'greeting_name' => 'Dr. Ratna Sari, M.Lib.',
-                'greeting_title' => 'Kepala Perpustakaan Universitas Nusantara',
+                'greeting_title' => 'Kepala Perpustakaan Politeknik Negeri Banjarmasin',
                 'greeting_body' => 'Selamat datang di Pustaka Kampus. Perpustakaan kami berkomitmen menjadi mitra strategis dalam perjalanan belajar dan riset sivitas akademika. Melalui katalog daring ini, kami menghadirkan akses yang cepat dan mudah terhadap koleksi cetak maupun digital. Jangan ragu untuk menyampaikan usulan pengadaan buku agar koleksi kami terus tumbuh sesuai kebutuhan akademik Anda.',
                 'greeting_photo' => 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
                 'vision' => 'Menjadi pusat sumber belajar dan informasi ilmiah berbasis teknologi yang unggul dalam mendukung tridharma perguruan tinggi di tingkat nasional pada tahun 2030.',

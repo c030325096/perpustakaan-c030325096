@@ -1,2 +1,2 @@
-﻿@props(['title' => 'Dashboard'])
+@props(['title' => 'Dashboard'])
 @include('layouts.admin')

@@ -1,4 +1,4 @@
-﻿@php
+@php
     $links = [
         ['label' => 'Beranda', 'route' => 'home'],
         ['label' => 'Katalog', 'route' => 'catalog.index'],
@@ -16,7 +16,7 @@
             </div>
             <div class="leading-tight">
                 <span class="block font-headline text-[16px] font-bold text-primary">Pustaka Kampus</span>
-                <span class="block font-label text-[12px] font-semibold tracking-[0.02em] text-on-surface-variant">Universitas Nusantara</span>
+                <span class="block font-label text-[12px] font-semibold tracking-[0.02em] text-on-surface-variant">Politeknik Negeri Banjarmasin</span>
             </div>
         </a>
 

@@ -1,4 +1,4 @@
-﻿<x-auth-layout title="Masuk Dashboard">
+<x-auth-layout title="Masuk Dashboard">
     <section class="bg-surface min-h-screen flex flex-col">
         <div class="mx-auto grid max-w-[1280px] grid-cols-1 lg:grid-cols-12">
             <div class="hidden lg:col-span-5 lg:flex lg:flex-col lg:justify-between bg-primary text-on-primary p-10 xl:p-14 min-h-[640px]">
@@ -8,7 +8,7 @@
                     </div>
                     <div>
                         <p class="font-headline text-[18px] font-bold">Pustaka Kampus</p>
-                        <p class="font-label text-[12px] font-semibold text-primary-container">Universitas Nusantara</p>
+                        <p class="font-label text-[12px] font-semibold text-primary-container">Politeknik Negeri Banjarmasin</p>
                     </div>
                 </div>
                 <div class="flex flex-col gap-5">
@@ -19,7 +19,7 @@
                     <h1 class="font-display text-[40px] font-extrabold leading-[48px] tracking-[-0.5px]">Kelola koleksi dan layanan dengan mudah.</h1>
                     <p class="max-w-sm font-body text-[16px] leading-[26px] text-primary-container">Masuk ke dashboard admin untuk memperbarui katalog, berita, pengumuman, dan layanan perpustakaan kampus.</p>
                 </div>
-                <p class="font-body text-[12px] text-primary-container/80">&copy; {{ date('Y') }} Pustaka Kampus Universitas Nusantara</p>
+                <p class="font-body text-[12px] text-primary-container/80">&copy; {{ date('Y') }} Pustaka Kampus Politeknik Negeri Banjarmasin</p>
             </div>
 
             <div class="col-span-1 lg:col-span-7 flex items-center justify-center px-4 py-10 sm:px-6 lg:px-10">
@@ -38,13 +38,6 @@
                         <h2 class="font-headline text-[28px] font-bold leading-[36px] text-on-surface lg:text-[32px]">Masuk Dashboard</h2>
                         <p class="font-body text-[14px] leading-[22px] text-on-surface-variant">Masukkan email institusi dan kata sandi staf Anda untuk melanjutkan.</p>
                     </div>
-
-                    @if ($errors->any())
-                        <div class="mt-6 flex items-start gap-3 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert">
-                            <span class="material-symbols-outlined mt-0.5 shrink-0" aria-hidden="true">error</span>
-                            <p class="font-body text-[14px] leading-[22px]">{{ $errors->first() }}</p>
-                        </div>
-                    @endif
 
                     <form method="POST" action="{{ route('login') }}" class="mt-6 flex flex-col gap-5 rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8" x-data="{ show: false, submitting: false }" @submit="submitting = true">
                         @csrf

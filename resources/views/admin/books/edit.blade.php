@@ -1,9 +1,8 @@
-﻿<x-admin-layout title="Ubah Buku">
+<x-admin-layout title="Ubah Buku">
   <div class="mx-auto max-w-4xl">
     <div class="mb-5"><a href="{{ route('admin.books.index') }}" class="inline-flex min-h-[40px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span><span>Kembali</span></a></div>
     <section class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8">
       <h2 class="font-headline text-[20px] font-bold text-on-surface">Ubah Buku</h2>
-      @if ($errors->any())<div class="mt-5 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert"><ul class="list-disc pl-5 font-body text-[14px]">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
       <form method="POST" action="{{ route('admin.books.update', $item) }}" enctype="multipart/form-data" class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         @csrf @method('PUT')
         <div class="sm:col-span-2 flex flex-col gap-1.5"><label for="title" class="font-label text-[14px] font-semibold text-on-surface">Judul</label><input id="title" name="title" required value="{{ old('title', $item->title) }}" class="min-h-[44px] rounded-lg border border-outline-variant px-3 font-body text-[14px]"></div>

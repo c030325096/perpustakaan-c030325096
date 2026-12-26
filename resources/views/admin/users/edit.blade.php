@@ -1,4 +1,4 @@
-﻿<x-admin-layout title="Ubah Pengguna">
+<x-admin-layout title="Ubah Pengguna">
     <div class="mx-auto max-w-2xl">
         <div class="mb-5">
             <a href="{{ route('admin.users.index') }}" class="inline-flex min-h-[40px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline">
@@ -9,14 +9,6 @@
         <section class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8">
             <h2 class="font-headline text-[20px] font-bold text-on-surface">Ubah Akun</h2>
             <p class="mt-1 font-body text-[14px] text-on-surface-variant">Perbarui data atau peran pengguna. Kosongkan kata sandi jika tidak ingin mengubahnya.</p>
-
-            @if ($errors->any())
-                <div class="mt-5 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert">
-                    <ul class="list-disc pl-5 font-body text-[14px]">
-                        @foreach ($errors->all() as $error) <li>{{ $error }}</li> @endforeach
-                    </ul>
-                </div>
-            @endif
 
             <form method="POST" action="{{ route('admin.users.update', $user) }}" class="mt-6 flex flex-col gap-5">
                 @csrf

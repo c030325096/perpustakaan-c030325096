@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800&family=Source+Code+Pro:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:wght@600;700;800&family=Source+Code+Pro:wght@500&display=swap');
 @import 'tailwindcss';
 
 @source '../../storage/framework/views/*.php';
@@ -11,34 +11,45 @@
     --font-body: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
     --font-label: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
     --font-mono: 'Source Code Pro', ui-monospace, SFMono-Regular, monospace;
-    --color-primary: #0F3460;
+
+    --color-primary: #2E1C0B;
     --color-on-primary: #FFFFFF;
-    --color-primary-container: #D5E3FF;
-    --color-on-primary-container: #001B3C;
-    --color-secondary: #006A61;
+    --color-primary-container: #E1C0A6;
+    --color-on-primary-container: #2E1C0B;
+    --color-secondary: #835E41;
     --color-on-secondary: #FFFFFF;
-    --color-secondary-container: #89F5E7;
-    --color-on-secondary-container: #00201D;
-    --color-tertiary: #405F8E;
-    --color-surface: #FAF9FD;
-    --color-surface-dim: #DAD9DE;
+    --color-secondary-container: #EFE0D6;
+    --color-on-secondary-container: #2E1C0B;
+    --color-tertiary: #4F2E1B;
+    --color-on-tertiary: #FFFFFF;
+
+    --color-surface: #F7F1EA;
+    --color-surface-dim: #E5DBD0;
     --color-surface-lowest: #FFFFFF;
-    --color-surface-low: #F4F3F7;
-    --color-surface-container: #EEEDF2;
-    --color-surface-high: #E8E7EC;
-    --color-on-surface: #1A1C1F;
-    --color-on-surface-variant: #43474F;
-    --color-outline: #747780;
-    --color-outline-variant: #C3C6D0;
+    --color-surface-container-lowest: #FFFFFF;
+    --color-surface-low: #F3EBE2;
+    --color-surface-container-low: #F3EBE2;
+    --color-surface-container: #EDE3D8;
+    --color-surface-high: #E6DACE;
+    --color-surface-container-high: #E6DACE;
+
+    --color-on-surface: #2E1C0B;
+    --color-on-surface-variant: #59422E;
+    --color-outline: #835E41;
+    --color-outline-variant: #B49679;
+
     --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
     --color-error-container: #FFDAD6;
     --color-on-error-container: #93000A;
-    --color-success: #006A61;
-    --color-success-container: #D2F6F1;
-    --color-on-success-container: #00201D;
-    --color-warning: #885126;
+    --color-success: #2E6B4E;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #DFF3E8;
+    --color-on-success-container: #0E3B26;
+    --color-warning: #835E41;
+    --color-on-warning: #FFFFFF;
     --color-warning-container: #FFEDE3;
-    --color-on-warning-container: #301400;
+    --color-on-warning-container: #4F2E1B;
 }
 
 @layer base {

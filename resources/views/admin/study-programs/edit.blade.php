@@ -1,9 +1,8 @@
-﻿<x-admin-layout title="Ubah Program Studi">
+<x-admin-layout title="Ubah Program Studi">
   <div class="mx-auto max-w-2xl">
     <div class="mb-5"><a href="{{ route('admin.study-programs.index') }}" class="inline-flex min-h-[40px] items-center gap-1 font-label text-[14px] font-semibold text-primary hover:underline"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span><span>Kembali</span></a></div>
     <section class="rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm sm:p-8">
       <h2 class="font-headline text-[20px] font-bold text-on-surface">Ubah Program Studi</h2>
-      @if ($errors->any())<div class="mt-5 rounded-xl border border-error/20 bg-error-container px-4 py-3 text-on-error-container" role="alert"><ul class="list-disc pl-5 font-body text-[14px]">@foreach ($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul></div>@endif
       <form method="POST" action="{{ route('admin.study-programs.update', $item) }}" class="mt-6 flex flex-col gap-5">
         @csrf @method('PUT')
         <div class="flex flex-col gap-1.5"><label for="name" class="font-label text-[14px] font-semibold text-on-surface">Nama</label><input id="name" name="name" required value="{{ old('name', $item->name) }}" class="min-h-[44px] rounded-lg border border-outline-variant px-3 font-body text-[14px]"></div>

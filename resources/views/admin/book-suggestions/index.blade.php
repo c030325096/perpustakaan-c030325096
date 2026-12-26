@@ -1,4 +1,4 @@
-﻿<x-admin-layout title="Usulan Buku">
+<x-admin-layout title="Usulan Buku">
   <div class="flex flex-col gap-5">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <p class="font-body text-[14px] text-on-surface-variant">Tinjau usulan buku dari pengunjung.</p>
@@ -33,7 +33,7 @@
               <td class="px-5 py-3 font-body text-[14px] text-on-surface-variant">{{ $item->created_at?->format('d M Y') }}</td>
               <td class="px-5 py-3"><div class="flex flex-wrap items-center gap-2">
                 <a href="{{ route('admin.book-suggestions.show', $item) }}" class="inline-flex min-h-[36px] items-center rounded-lg border border-outline-variant px-3 font-label text-[12px] font-semibold text-primary hover:bg-surface-low">Detail</a>
-                <form method="POST" action="{{ route('admin.book-suggestions.destroy', $item) }}" onsubmit="return confirm('Hapus usulan ini?');">@csrf @method('DELETE')<button type="submit" class="inline-flex min-h-[36px] items-center rounded-lg border border-error/30 px-3 font-label text-[12px] font-semibold text-error hover:bg-error-container/40">Hapus</button></form>
+                <button type="button" @click="$dispatch('confirm-delete', { action: '{{ route('admin.book-suggestions.destroy', $item) }}', message: 'Hapus usulan ini? Tindakan ini tidak dapat dibatalkan.' })" class="inline-flex min-h-[36px] items-center rounded-lg border border-error/30 px-3 font-label text-[12px] font-semibold text-error hover:bg-error-container/40">Hapus</button>
               </div></td>
             </tr>
           @empty

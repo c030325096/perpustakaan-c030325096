@@ -1,0 +1,338 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Usulan Buku — Portal Perpustakaan Kampus</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#2E1C0B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E1C0A6',
+        'on-primary-container': '#2E1C0B',
+        'secondary': '#835E41',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#EFE0D6',
+        'on-secondary-container': '#2E1C0B',
+        'tertiary': '#4F2E1B',
+        'on-tertiary': '#FFFFFF',
+        'surface': '#F7F1EA',
+        'surface-dim': '#E5DBD0',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3EBE2',
+        'surface-container': '#EDE3D8',
+        'surface-container-high': '#E6DACE',
+        'on-surface': '#2E1C0B',
+        'on-surface-variant': '#59422E',
+        'outline': '#835E41',
+        'outline-variant': '#B49679',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#2E6B4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#DFF3E8',
+        'on-success-container': '#0E3B26',
+        'warning': '#835E41',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4F2E1B',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg h-[72px] flex items-center justify-between gap-gutter-lg">
+      <a href="#beranda" class="flex items-center gap-gutter-sm shrink-0">
+        <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-primary leading-tight" data-design-text-token="title-md">Pustaka Kampus</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Politeknik Negeri Banjarmasin</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-lg">
+        <a href="#beranda" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Beranda</a>
+        <a href="#profil" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Profil</a>
+        <a href="#berita" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Berita</a>
+        <a href="#pengumuman" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Pengumuman</a>
+        <a href="#katalog" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change" data-design-text-token="label-lg">Katalog</a>
+        <a href="#usulan" aria-current="page" class="font-label text-label-lg text-primary border-b-2 border-secondary py-1" data-design-text-token="label-lg">Usulan Buku</a>
+      </nav>
+
+      <a href="#login-admin" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-surface-container-low shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">login</span>
+        <span data-design-text-token="label-lg">Login Admin</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Banner Judul -->
+    <section class="bg-primary text-on-primary py-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg flex flex-col gap-gutter-xs">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-1 text-label-sm text-primary-container">
+          <a href="#beranda" class="hover:underline" data-design-text-token="label-sm">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span class="text-on-primary font-semibold" data-design-text-token="label-sm">Usulan Buku</span>
+        </nav>
+        <h1 class="font-headline text-headline-lg text-on-primary" data-design-text-token="headline-lg">Form Usulan Pengadaan Buku</h1>
+        <p class="text-body-lg text-primary-container max-w-prose" data-design-text-token="body-lg">
+          Bantu kami melengkapi koleksi perpustakaan. Ajukan referensi buku teks, literatur riset, atau buku ajar yang dibutuhkan untuk perkuliahan.
+        </p>
+      </div>
+    </section>
+
+    <!-- Konten Utama -->
+    <section class="py-section">
+      <div class="max-w-[1280px] mx-auto px-gutter-lg grid grid-cols-12 gap-gutter-xl items-start">
+        <!-- Panduan Usulan -->
+        <aside class="col-span-4 flex flex-col gap-gutter-md">
+          <div class="p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Panduan Pengusulan</h2>
+            <ul class="flex flex-col gap-gutter-sm text-body-md text-on-surface-variant">
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md">Terbuka untuk seluruh dosen, mahasiswa aktif, dan tenaga kependidikan Politeknik Negeri Banjarmasin.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md">Pastikan buku yang diusulkan belum tersedia di halaman <a href="#katalog" class="text-primary underline">Katalog Buku</a>.</span>
+              </li>
+              <li class="flex items-start gap-gutter-sm">
+                <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="body-md">Tim pengadaan mengevaluasi usulan setiap dua minggu berdasarkan relevansi kurikulum.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-primary-container text-on-primary-container flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase tracking-wider" data-design-text-token="label-sm">Butuh Bantuan?</span>
+            <h3 class="font-headline text-title-md" data-design-text-token="title-md">Layanan Pengadaan Koleksi</h3>
+            <p class="text-body-md" data-design-text-token="body-md">Hubungi pustakawan akuisisi melalui email pengadaan@kampus.ac.id untuk usulan kolektif program studi.</p>
+          </div>
+        </aside>
+
+        <!-- Form Usulan -->
+        <div class="col-span-8 p-gutter-xl rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-1 border-b border-outline-variant pb-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Data Usulan Buku Baru</h2>
+            <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Lengkapi kolom bertanda wajib (*) agar tim pengadaan dapat memproses permintaan Anda.</p>
+          </div>
+
+          <!-- Area Pesan Sukses -->
+          <div id="usulan-success" hidden role="status" class="p-gutter-md rounded bg-success-container text-on-success-container border border-secondary/30 flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-secondary shrink-0" aria-hidden="true">task_alt</span>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-headline text-title-md" data-design-text-token="title-md">Usulan Buku Berhasil Dikirim</span>
+              <span class="text-body-md" data-design-text-token="body-md">Terima kasih atas partisipasi Anda. Status pengadaan akan diinformasikan melalui email kampus Anda.</span>
+            </div>
+          </div>
+
+          <form id="usulan-form" class="grid grid-cols-12 gap-gutter-md">
+            <div class="col-span-6 flex flex-col gap-gutter-xs">
+              <label for="usulan-nama" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nama Lengkap *</label>
+              <input id="usulan-nama" type="text" required placeholder="Contoh: Rina Kartika, M.Kom." class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-gutter-xs">
+              <label for="usulan-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Kampus *</label>
+              <input id="usulan-email" type="email" required placeholder="nama@kampus.ac.id" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-gutter-xs">
+              <label for="usulan-prodi" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Program Studi / Unit *</label>
+              <select id="usulan-prodi" required class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value>Pilih program studi</option>
+                <option>Teknik Informatika</option>
+                <option>Manajemen</option>
+                <option>Ilmu Kesehatan</option>
+                <option>Ilmu Hukum</option>
+                <option>Unit Perpustakaan</option>
+              </select>
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-gutter-xs">
+              <label for="usulan-kategori" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Kategori Bidang Ilmu *</label>
+              <select id="usulan-kategori" required class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+                <option value>Pilih kategori</option>
+                <option>Teknologi Informasi</option>
+                <option>Metodologi Penelitian</option>
+                <option>Ekonomi &amp; Bisnis</option>
+                <option>Kesehatan</option>
+                <option>Hukum &amp; Sosial</option>
+              </select>
+            </div>
+
+            <div class="col-span-8 flex flex-col gap-gutter-xs">
+              <label for="usulan-judul" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Judul Buku *</label>
+              <input id="usulan-judul" type="text" required placeholder="Masukkan judul lengkap buku" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="col-span-4 flex flex-col gap-gutter-xs">
+              <label for="usulan-tahun" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tahun Terbit</label>
+              <input id="usulan-tahun" type="text" placeholder="Contoh: 2025" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-gutter-xs">
+              <label for="usulan-penulis" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Penulis *</label>
+              <input id="usulan-penulis" type="text" required placeholder="Nama penulis atau editor" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="col-span-6 flex flex-col gap-gutter-xs">
+              <label for="usulan-isbn" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">ISBN / Penerbit (Opsional)</label>
+              <input id="usulan-isbn" type="text" placeholder="Nomor ISBN atau nama penerbit" class="w-full min-h-[44px] px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            </div>
+
+            <div class="col-span-12 flex flex-col gap-gutter-xs">
+              <label for="usulan-alasan" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Alasan Pengusulan *</label>
+              <textarea id="usulan-alasan" rows="4" required placeholder="Jelaskan relevansi buku ini dengan mata kuliah, tugas akhir, atau riset Anda..." class="w-full px-3 py-2 rounded border border-outline-variant bg-surface-container-lowest text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+            </div>
+
+            <div class="col-span-12 flex items-center justify-end gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+              <button type="reset" class="min-h-[44px] px-gutter-md py-2 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low" data-design-text-token="label-lg">Reset Form</button>
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-2.5 rounded bg-primary text-on-primary font-label text-label-lg shadow-sm hover:opacity-95">
+                <span class="material-symbols-outlined" aria-hidden="true">send</span>
+                <span data-design-text-token="label-lg">Kirim Usulan Buku</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-primary text-on-primary pt-section pb-gutter-xl">
+    <div class="max-w-[1280px] mx-auto px-gutter-lg grid grid-cols-12 gap-gutter-xl pb-gutter-xl border-b border-primary-container/20">
+      <div class="col-span-4 flex flex-col gap-gutter-sm">
+        <span class="font-headline text-headline-sm text-on-primary" data-design-text-token="headline-sm">Pustaka Kampus</span>
+        <p class="text-body-md text-primary-container" data-design-text-token="body-md">
+          Gedung Perpustakaan Pusat Lt. 1–3, Jl. Pendidikan Raya No. 45, Yogyakarta 55281
+        </p>
+        <p class="text-body-md text-primary-container" data-design-text-token="body-md">
+          Telp: (0274) 551-209 • Email: pustaka@kampus.ac.id
+        </p>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Jam Layanan</span>
+        <span class="text-body-md text-primary-container" data-design-text-token="body-md">Senin – Jumat: 07.30 – 20.00 WIB</span>
+        <span class="text-body-md text-primary-container" data-design-text-token="body-md">Sabtu: 08.00 – 15.00 WIB</span>
+        <span class="text-body-md text-primary-container" data-design-text-token="body-md">Minggu &amp; Libur Nasional: Tutup</span>
+      </div>
+
+      <div class="col-span-3 flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Tautan Cepat</span>
+        <a href="#beranda" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">Beranda Portal</a>
+        <a href="#katalog" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">Katalog Buku</a>
+        <a href="#usulan" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">Usulan Pengadaan</a>
+        <a href="#login-admin" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">Login Admin</a>
+      </div>
+
+      <div class="col-span-2 flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Media Sosial</span>
+        <a href="#ig" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">Instagram</a>
+        <a href="#yt" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">YouTube</a>
+        <a href="#x" class="text-body-md text-primary-container hover:underline" data-design-text-token="body-md">X / Twitter</a>
+      </div>
+    </div>
+
+    <div class="max-w-[1280px] mx-auto px-gutter-lg pt-gutter-lg flex items-center justify-between text-label-sm text-primary-container">
+      <span data-design-text-token="label-sm">© 2026 UPT Perpustakaan Politeknik Negeri Banjarmasin. Seluruh hak cipta dilindungi.</span>
+      <span data-design-text-token="label-sm">Sistem Informasi Perpustakaan Kampus</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('usulan-form');
+      const success = document.getElementById('usulan-success');
+      if (form && success) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          success.hidden = false;
+          form.reset();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

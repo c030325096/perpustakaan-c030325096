@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
@@ -22,7 +22,7 @@
                         </div>
                         <div class="leading-tight">
                             <span class="block font-headline text-[16px] font-bold text-on-primary">Pustaka Admin</span>
-                            <span class="block font-label text-[12px] font-semibold text-primary-container">Universitas Nusantara</span>
+                            <span class="block font-label text-[12px] font-semibold text-primary-container">Politeknik Negeri Banjarmasin</span>
                         </div>
                     </a>
                     <button type="button" @click="sidebarOpen = false" class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-primary-container hover:bg-surface-lowest/10 lg:hidden" aria-label="Tutup menu">
@@ -101,15 +101,11 @@
             </header>
 
             <main class="flex-1 p-4 sm:p-6">
-                @if (session('status'))
-                    <div class="mb-4 flex items-start gap-3 rounded-xl border border-secondary/20 bg-success-container px-4 py-3 text-on-success-container" role="status">
-                        <span class="material-symbols-outlined mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
-                        <p class="font-body text-[14px]">{{ session('status') }}</p>
-                    </div>
-                @endif
                 {{ $slot }}
             </main>
         </div>
     </div>
+    <x-confirm-modal />
+    <x-toast />
 </body>
 </html>

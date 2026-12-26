@@ -1,4 +1,4 @@
-﻿<x-admin-layout title="Ringkasan">
+<x-admin-layout title="Ringkasan">
     <div class="flex flex-col gap-6">
         <section aria-label="Statistik ringkas" class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <article class="rounded-xl border border-outline-variant bg-surface-lowest p-5 shadow-sm">

@@ -1,4 +1,4 @@
-﻿<x-public-layout title="{{ $item->title }}">
+<x-public-layout title="{{ $item->title }}">
     <section class="bg-surface">
         <div class="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1 font-label text-[12px] font-semibold text-on-surface-variant">
