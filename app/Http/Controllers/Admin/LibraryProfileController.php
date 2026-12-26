@@ -22,8 +22,8 @@ class LibraryProfileController extends Controller
         $profile = LibraryProfile::query()->first() ?? new LibraryProfile();
         $data = $request->validated();
         if ($request->hasFile('greeting_photo')) {
-            if ($profile->greeting_photo) { Storage::disk('public')->delete($profile->greeting_photo); }
-            $data['greeting_photo'] = $request->file('greeting_photo')->store('profile', 'public');
+            if ($profile->greeting_photo) { Storage::disk(config('filesystems.default'))->delete($profile->greeting_photo); }
+            $data['greeting_photo'] = $request->file('greeting_photo')->store('profile', config('filesystems.default'));
         }
         $profile->fill($data);
         $profile->save();

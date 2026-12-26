@@ -26,7 +26,7 @@ class BookController extends Controller
         $data = $request->validated();
         $data['slug'] = Slugger::unique(($data['slug'] ?? '') !== '' ? $data['slug'] : $data['title'], Book::class);
         if ($request->hasFile('cover')) {
-            $data['cover'] = $request->file('cover')->store('books', 'public');
+            $data['cover'] = $request->file('cover')->store('books', config('filesystems.default'));
         }
         Book::query()->create($data);
         return redirect()->route('admin.books.index')->with('status', 'Buku berhasil ditambahkan.');
@@ -42,8 +42,8 @@ class BookController extends Controller
         $data = $request->validated();
         $data['slug'] = Slugger::unique(($data['slug'] ?? '') !== '' ? $data['slug'] : $data['title'], Book::class, $book->id);
         if ($request->hasFile('cover')) {
-            if ($book->cover) { Storage::disk('public')->delete($book->cover); }
-            $data['cover'] = $request->file('cover')->store('books', 'public');
+            if ($book->cover) { Storage::disk(config('filesystems.default'))->delete($book->cover); }
+            $data['cover'] = $request->file('cover')->store('books', config('filesystems.default'));
         }
         $book->update($data);
         return redirect()->route('admin.books.index')->with('status', 'Buku berhasil diperbarui.');
@@ -51,7 +51,7 @@ class BookController extends Controller
 
     public function destroy(Book $book): RedirectResponse
     {
-        if ($book->cover) { Storage::disk('public')->delete($book->cover); }
+        if ($book->cover) { Storage::disk(config('filesystems.default'))->delete($book->cover); }
         $book->delete();
         return redirect()->route('admin.books.index')->with('status', 'Buku berhasil dihapus.');
     }

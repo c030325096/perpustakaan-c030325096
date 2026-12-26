@@ -24,7 +24,7 @@ class FacilityController extends Controller
     {
         $data = $request->validated();
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = $request->file('image')->store('facilities', config('filesystems.default'));
         }
         Facility::query()->create($data);
         return redirect()->route('admin.facilities.index')->with('status', 'Fasilitas berhasil ditambahkan.');
@@ -39,8 +39,8 @@ class FacilityController extends Controller
     {
         $data = $request->validated();
         if ($request->hasFile('image')) {
-            if ($facility->image) { Storage::disk('public')->delete($facility->image); }
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            if ($facility->image) { Storage::disk(config('filesystems.default'))->delete($facility->image); }
+            $data['image'] = $request->file('image')->store('facilities', config('filesystems.default'));
         }
         $facility->update($data);
         return redirect()->route('admin.facilities.index')->with('status', 'Fasilitas berhasil diperbarui.');
@@ -48,7 +48,7 @@ class FacilityController extends Controller
 
     public function destroy(Facility $facility): RedirectResponse
     {
-        if ($facility->image) { Storage::disk('public')->delete($facility->image); }
+        if ($facility->image) { Storage::disk(config('filesystems.default'))->delete($facility->image); }
         $facility->delete();
         return redirect()->route('admin.facilities.index')->with('status', 'Fasilitas berhasil dihapus.');
     }

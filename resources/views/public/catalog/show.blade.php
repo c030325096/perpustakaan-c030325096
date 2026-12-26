@@ -1,4 +1,4 @@
-﻿<x-public-layout title="{{ $book->title }}">
+<x-public-layout title="{{ $book->title }}">
     <section class="bg-surface">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-6 px-4 py-8 sm:px-6">
             <div class="flex flex-wrap items-center justify-between gap-3">
@@ -15,7 +15,7 @@
             <div class="grid grid-cols-1 gap-8 rounded-2xl border border-outline-variant bg-surface-lowest p-5 shadow-sm md:grid-cols-12 md:p-8">
                 <div class="flex flex-col gap-4 md:col-span-4">
                     <div class="overflow-hidden rounded-xl border border-outline-variant bg-surface-low p-4">
-                        <img src="{{ $book->cover }}" alt="Sampul {{ $book->title }}" class="mx-auto h-[320px] w-full rounded-lg object-cover md:h-[380px]">
+                        <img src="{{ \App\Support\MediaUrl::resolve($book->cover) }}" alt="Sampul {{ $book->title }}" class="mx-auto h-[320px] w-full rounded-lg object-cover md:h-[380px]">
                     </div>
                     <div @class(['flex items-center justify-center gap-2 rounded-lg px-4 py-3 font-label text-[14px] font-semibold', 'bg-success-container text-on-success-container' => $book['stock'] > 0, 'bg-warning-container text-on-warning-container' => $book['stock'] === 0])>
                         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">{{ $book->stock > 0 ? 'check_circle' : 'schedule' }}</span>
@@ -79,7 +79,7 @@
                         @foreach ($relatedBooks as $related)
                             <article class="flex gap-4 rounded-xl border border-outline-variant bg-surface-lowest p-4 shadow-sm transition hover:border-secondary">
                                 <a href="{{ route('catalog.show', $related->slug) }}" class="shrink-0">
-                                    <img src="{{ $related->cover }}" alt="Sampul {{ $related->title }}" class="h-28 w-20 rounded-md object-cover" loading="lazy">
+                                    <img src="{{ \App\Support\MediaUrl::resolve($related->cover) }}" alt="Sampul {{ $related->title }}" class="h-28 w-20 rounded-md object-cover" loading="lazy">
                                 </a>
                                 <div class="flex flex-col gap-1.5">
                                     <span class="w-fit rounded-full bg-secondary-container px-2 py-0.5 font-label text-[11px] font-semibold text-on-secondary-container">{{ $related->category }}</span>

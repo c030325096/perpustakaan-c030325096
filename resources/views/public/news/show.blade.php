@@ -1,4 +1,4 @@
-﻿<x-public-layout title="{{ $item->title }}">
+<x-public-layout title="{{ $item->title }}">
     <section class="bg-surface">
         <div class="mx-auto max-w-[1280px] px-4 py-8 sm:px-6">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1 font-label text-[12px] font-semibold text-on-surface-variant">
@@ -17,7 +17,7 @@
                         </div>
                         <h1 class="font-headline text-[24px] font-bold leading-[32px] text-on-surface lg:text-[32px] lg:leading-[40px]">{{ $item->title }}</h1>
                     </div>
-                    <img src="{{ $item->image }}" alt="{{ $item->title }}" class="h-[220px] w-full rounded-xl object-cover sm:h-[340px]">
+                    <img src="{{ \App\Support\MediaUrl::resolve($item->image) }}" alt="{{ $item->title }}" class="h-[220px] w-full rounded-xl object-cover sm:h-[340px]">
                     <div class="flex flex-col gap-4 font-body text-[16px] leading-[26px] text-on-surface">
                         @foreach (preg_split("/\n\s*\n/", (string) $item->body) as $paragraph)
                             <p>{{ $paragraph }}</p>

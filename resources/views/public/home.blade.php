@@ -1,4 +1,4 @@
-﻿<x-public-layout title="Beranda">
+<x-public-layout title="Beranda">
     <section class="bg-primary text-on-primary">
         <div class="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:py-14">
             <div class="flex flex-col gap-6 lg:col-span-6">
@@ -76,7 +76,7 @@
                 @foreach ($latestNews as $item)
                     <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
                         <a href="{{ route('news.show', $item->slug) }}" class="block overflow-hidden">
-                            <img src="{{ $item->image }}" alt="{{ $item->title }}" class="h-44 w-full object-cover" loading="lazy">
+                            <img src="{{ \App\Support\MediaUrl::resolve($item->image) }}" alt="{{ $item->title }}" class="h-44 w-full object-cover" loading="lazy">
                         </a>
                         <div class="flex flex-1 flex-col gap-3 p-5">
                             <div class="flex items-center gap-2 font-label text-[12px] font-semibold text-on-surface-variant">
@@ -153,7 +153,7 @@
                 @foreach ($featuredBooks as $book)
                     <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
                         <a href="{{ route('catalog.show', $book->slug) }}" class="block bg-surface-low p-4">
-                            <img src="{{ $book->cover }}" alt="Sampul {{ $book->title }}" class="mx-auto h-52 w-full rounded-md object-cover" loading="lazy">
+                            <img src="{{ \App\Support\MediaUrl::resolve($book->cover) }}" alt="Sampul {{ $book->title }}" class="mx-auto h-52 w-full rounded-md object-cover" loading="lazy">
                         </a>
                         <div class="flex flex-1 flex-col gap-2 p-4">
                             <span class="w-fit rounded-full bg-secondary-container px-2.5 py-0.5 font-label text-[12px] font-semibold text-on-secondary-container">{{ $book->category }}</span>

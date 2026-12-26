@@ -1,4 +1,4 @@
-﻿<x-public-layout title="Katalog Buku">
+<x-public-layout title="Katalog Buku">
     <section class="bg-primary text-on-primary">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-1 px-4 py-8 sm:px-6">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-label text-[12px] font-semibold text-primary-container">
@@ -52,7 +52,7 @@
                     @foreach ($books as $book)
                         <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
                             <a href="{{ route('catalog.show', $book->slug) }}" class="block bg-surface-low p-4">
-                                <img src="{{ $book->cover }}" alt="Sampul {{ $book->title }}" class="mx-auto h-56 w-full rounded-md object-cover" loading="lazy">
+                                <img src="{{ \App\Support\MediaUrl::resolve($book->cover) }}" alt="Sampul {{ $book->title }}" class="mx-auto h-56 w-full rounded-md object-cover" loading="lazy">
                             </a>
                             <div class="flex flex-1 flex-col gap-2 p-4">
                                 <div class="flex items-center justify-between gap-2">

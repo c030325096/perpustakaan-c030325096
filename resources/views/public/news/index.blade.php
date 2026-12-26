@@ -1,4 +1,4 @@
-﻿<x-public-layout title="Berita">
+<x-public-layout title="Berita">
     <section class="bg-primary text-on-primary">
         <div class="mx-auto flex max-w-[1280px] flex-col gap-1 px-4 py-8 sm:px-6">
             <nav aria-label="Breadcrumb" class="flex items-center gap-1 font-label text-[12px] font-semibold text-primary-container">
@@ -15,7 +15,7 @@
                 @foreach ($news as $item)
                     <article class="flex flex-col overflow-hidden rounded-xl border border-outline-variant bg-surface-lowest shadow-sm transition hover:border-secondary">
                         <a href="{{ route('news.show', $item->slug) }}" class="block overflow-hidden">
-                            <img src="{{ $item->image }}" alt="{{ $item->title }}" class="h-48 w-full object-cover" loading="lazy">
+                            <img src="{{ \App\Support\MediaUrl::resolve($item->image) }}" alt="{{ $item->title }}" class="h-48 w-full object-cover" loading="lazy">
                         </a>
                         <div class="flex flex-1 flex-col gap-3 p-5">
                             <div class="flex flex-wrap items-center gap-2 font-label text-[12px] font-semibold text-on-surface-variant">

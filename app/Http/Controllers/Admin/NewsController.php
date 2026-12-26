@@ -29,7 +29,7 @@ class NewsController extends Controller
         $data = $request->validated();
         $data['slug'] = Slugger::unique(($data['slug'] ?? '') !== '' ? $data['slug'] : $data['title'], News::class);
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $request->file('image')->store('news', config('filesystems.default'));
         }
         News::query()->create($data);
         return redirect()->route('admin.news.index')->with('status', 'Berita berhasil ditambahkan.');
@@ -45,8 +45,8 @@ class NewsController extends Controller
         $data = $request->validated();
         $data['slug'] = Slugger::unique(($data['slug'] ?? '') !== '' ? $data['slug'] : $data['title'], News::class, $news->id);
         if ($request->hasFile('image')) {
-            if ($news->image) { Storage::disk('public')->delete($news->image); }
-            $data['image'] = $request->file('image')->store('news', 'public');
+            if ($news->image) { Storage::disk(config('filesystems.default'))->delete($news->image); }
+            $data['image'] = $request->file('image')->store('news', config('filesystems.default'));
         }
         $news->update($data);
         return redirect()->route('admin.news.index')->with('status', 'Berita berhasil diperbarui.');
@@ -54,7 +54,7 @@ class NewsController extends Controller
 
     public function destroy(News $news): RedirectResponse
     {
-        if ($news->image) { Storage::disk('public')->delete($news->image); }
+        if ($news->image) { Storage::disk(config('filesystems.default'))->delete($news->image); }
         $news->delete();
         return redirect()->route('admin.news.index')->with('status', 'Berita berhasil dihapus.');
     }
