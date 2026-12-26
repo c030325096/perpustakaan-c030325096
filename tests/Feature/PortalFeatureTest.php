@@ -144,6 +144,41 @@ class PortalFeatureTest extends TestCase
         $response->assertSee('https://cdn.example.test/uploads/profile/kepala.jpg', false);
     }
 
+    public function test_home_displays_greeting_content_from_profile(): void
+    {
+        LibraryProfile::query()->create([
+            'greeting_name' => 'Prof. Ahmad Fauzi, M.Pd.',
+            'greeting_title' => 'Kepala Perpustakaan Politeknik Negeri Banjarmasin',
+            'greeting_body' => 'Selamat datang di perpustakaan kami.',
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('alt="Prof. Ahmad Fauzi, M.Pd."', false);
+        $response->assertSee('Prof. Ahmad Fauzi, M.Pd.');
+        $response->assertSee('Selamat datang di perpustakaan kami.');
+        $response->assertDontSee('Dr. Ratna Sari, M.Lib.');
+    }
+
+    public function test_home_uses_default_greeting_content_when_empty(): void
+    {
+        LibraryProfile::query()->create([
+            'greeting_name' => null,
+            'greeting_title' => null,
+            'greeting_body' => null,
+            'greeting_photo' => null,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('alt="Dr. Ratna Sari, M.Lib."', false);
+        $response->assertSee('Dr. Ratna Sari, M.Lib.');
+        $response->assertSee('Kepala Perpustakaan Politeknik Negeri Banjarmasin');
+        $response->assertSee('Selamat datang di Pustaka Kampus.');
+    }
+
     public function test_home_uses_default_greeting_photo_when_empty(): void
     {
         LibraryProfile::query()->create([
