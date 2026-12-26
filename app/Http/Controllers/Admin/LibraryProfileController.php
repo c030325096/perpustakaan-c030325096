@@ -21,10 +21,19 @@ class LibraryProfileController extends Controller
     {
         $profile = LibraryProfile::query()->first() ?? new LibraryProfile();
         $data = $request->validated();
-        if ($request->hasFile('greeting_photo')) {
-            if ($profile->greeting_photo) { Storage::disk(config('filesystems.default'))->delete($profile->greeting_photo); }
-            $data['greeting_photo'] = $request->file('greeting_photo')->store('profile', config('filesystems.default'));
-        }
+    if ($request->hasFile('greeting_photo')) {
+    $file = $request->file('greeting_photo');
+    $disk = Storage::disk(config('filesystems.default'));
+    $path = 'profile/' . $file->hashName();
+
+    $saved = $disk->put($path, file_get_contents($file->getPathname()));
+    abort_unless($saved, 500, 'Foto gagal disimpan.');
+
+    if ($profile->greeting_photo) {
+        $disk->delete($profile->greeting_photo);
+    }
+    $data['greeting_photo'] = $path;
+}
         $profile->fill($data);
         $profile->save();
         return redirect()->route('admin.profile.edit')->with('status', 'Profil perpustakaan berhasil disimpan.');
