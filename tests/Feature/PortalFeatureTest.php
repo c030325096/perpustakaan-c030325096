@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Book;
+use App\Models\LibraryProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -124,6 +125,35 @@ class PortalFeatureTest extends TestCase
         $editor = $this->editor();
 
         $this->actingAs($editor)->get(route('admin.users.index'))->assertForbidden();
+    }
+
+    public function test_home_uses_greeting_photo_from_s3_url(): void
+    {
+        config([
+            'filesystems.default' => 's3',
+            'filesystems.disks.s3.url' => 'https://cdn.example.test/uploads',
+        ]);
+
+        LibraryProfile::query()->create([
+            'greeting_photo' => 'profile/kepala.jpg',
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee('https://cdn.example.test/uploads/profile/kepala.jpg', false);
+    }
+
+    public function test_home_uses_default_greeting_photo_when_empty(): void
+    {
+        LibraryProfile::query()->create([
+            'greeting_photo' => null,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee(e('https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80'), false);
     }
 
     public function test_admin_can_add_book(): void

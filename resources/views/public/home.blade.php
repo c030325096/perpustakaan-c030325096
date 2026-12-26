@@ -47,7 +47,7 @@
         <div class="mx-auto max-w-[1280px] px-4 py-14 sm:px-6">
             <div class="flex flex-col gap-6 rounded-xl border border-outline-variant bg-surface-lowest p-6 shadow-sm md:flex-row md:items-center md:gap-8 md:p-8">
                 <div class="flex items-center gap-4 md:shrink-0">
-                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80" alt="Dr. Ratna Sari, M.Lib." class="h-24 w-24 rounded-lg object-cover ring-2 ring-primary-container sm:h-28 sm:w-28" loading="lazy">
+                    <img src="{{ \App\Support\MediaUrl::resolve($profile?->greeting_photo) ?? 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80' }}" alt="Dr. Ratna Sari, M.Lib." class="h-24 w-24 rounded-lg object-cover ring-2 ring-primary-container sm:h-28 sm:w-28" loading="lazy">
                 </div>
                 <div class="flex flex-col gap-3">
                     <span class="font-label text-[12px] font-semibold uppercase tracking-[0.08em] text-secondary">Sambutan</span>
